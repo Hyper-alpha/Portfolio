@@ -54,6 +54,15 @@ export const skills = [
 
 export const projects = [
   {
+    title: 'GitHelp',
+    stack: ['Python', 'Streamlit', 'AI'],
+    description: 'An AI-powered app that helps users analyze and improve GitHub repositories, coding workflows, and project understanding with smarter insights.',
+    features: ['Repository analysis', 'Smart code guidance', 'Streamlit-based interface'],
+    github: 'https://github.com/Hyper-alpha/GitHelp',
+    demo: 'https://codeauditor.streamlit.app/',
+    image: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80',
+  },
+  {
     title: 'College Event Management System',
     stack: ['Node.js', 'Express', 'MySQL'],
     description: 'A full-stack platform built to streamline college event registration, approvals, and participant management.',
@@ -86,6 +95,37 @@ export const achievements = [
   { title: 'Semi Finalist', subtitle: 'XPRESSTECH Hackathon' },
   { title: 'Semi Finalist', subtitle: 'Chakravyuha CTF' },
   { title: 'Participant', subtitle: 'AI Odyssey Hackathon' },
+];
+
+export const certifications = [
+  {
+    title: 'AICTE edunet Foundation',
+    badge: 'AI & Green Skills',
+    body: 'Foundation course on Green Skills and Artificial Intelligence under Skills4Future Program.',
+    image: '/images/Edunet_certificate.png',
+    download: '/images/Edunet_certificate.png',
+  },
+  {
+    title: 'Data Science & Analytics Internship',
+    badge: 'OJT Completion',
+    body: 'Completed the OJT on Job Training with A+ grade performance in Data Science & Analytics Internship.',
+    image: '/images/Imarticus_certificate.jpeg',
+    download: '/images/Imarticus_certificate.jpeg',
+  },
+  {
+    title: 'Oracle Certified Foundations Associate',
+    badge: 'Oracle',
+    body: 'Recognized as an Oracle Certified Foundations Associate for Agentic AI fundamentals.',
+    image: '/images/Oracle_eCertificate.png',
+    download: '/images/Oracle_eCertificate.png',
+  },
+  {
+    title: 'IBM SkillsBuild',
+    badge: 'AI Agent Architect',
+    body: 'Completed the program “From Learner to Builder: Become an AI Agent Architect”.',
+    image: '/images/IBM_AIAgent_certificate.png',
+    download: '/images/IBM_AIAgent_certificate.png',
+  },
 ];
 
 export const education = [

@@ -7,6 +7,7 @@ import About from './sections/About';
 import Skills from './sections/Skills';
 import Projects from './sections/Projects';
 import Achievements from './sections/Achievements';
+import Certifications from './sections/Certifications';
 import Education from './sections/Education';
 import TechStack from './sections/TechStack';
 import Contact from './sections/Contact';
@@ -17,6 +18,7 @@ const sections = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'achievements', label: 'Achievements' },
+  { id: 'certifications', label: 'Certifications' },
   { id: 'education', label: 'Education' },
   { id: 'techstack', label: 'Tech Stack' },
   { id: 'contact', label: 'Contact' },
@@ -82,6 +84,7 @@ function App() {
         <Skills />
         <Projects />
         <Achievements />
+        <Certifications />
         <Education />
         <TechStack />
         <Contact />

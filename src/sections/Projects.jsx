@@ -1,7 +1,7 @@
 import SectionTitle from '../components/SectionTitle';
 import AnimatedCard from '../components/AnimatedCard';
 import { projects } from '../data/portfolioData';
-import { FaGithub } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 
 function Projects() {
   return (
@@ -27,9 +27,14 @@ function Projects() {
                   ))}
                 </ul>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <a href={project.github} className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-700 transition hover:bg-slate-100">
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-700 transition hover:bg-slate-100">
                     <FaGithub /> GitHub
                   </a>
+                  {project.demo && project.demo !== '#' && (
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-600 to-cyan-500 px-4 py-2 text-sm font-medium text-white transition hover:opacity-90">
+                      <FaExternalLinkAlt /> Streamlit App
+                    </a>
+                  )}
                 </div>
               </div>
             </AnimatedCard>
