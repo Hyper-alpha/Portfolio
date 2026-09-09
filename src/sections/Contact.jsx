@@ -18,7 +18,7 @@ function Contact() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!formData.name || !formData.email || !formData.message) {
@@ -26,11 +26,33 @@ function Contact() {
       return;
     }
 
-    const mailtoLink = `mailto:niteshguptacje@gmail.com?subject=${encodeURIComponent(formData.subject || 'Portfolio Contact Form')}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
+    setStatus('Sending your message...');
 
-    console.log('Contact form submitted:', formData);
-    window.location.href = mailtoLink;
-    setStatus('Opening your email app with your message.');
+    try {
+      const response = await fetch('https://formspree.io/f/xaeyaorg', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject || 'Portfolio Contact Form',
+          message: formData.message,
+        }),
+      });
+
+      if (response.ok) {
+        setStatus("✓ Message sent successfully! I'll get back to you soon.");
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        setTimeout(() => setStatus(''), 5000);
+      } else {
+        setStatus('Error sending message. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      setStatus('Error sending message. Please check your connection and try again.');
+    }
   };
 
   return (
